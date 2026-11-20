@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/*
+  Brand palette (from the design brief)
+  - gold #B8904F is the decorative accent: icons, rules, borders, gold on charcoal.
+    It is only 2.9:1 on white, so it is NOT used for small text or button fills on light backgrounds.
+  - gold-deep #85632F (5.5:1 with white text, 4.6:1 on sand) carries button fills and small gold text on light backgrounds (WCAG AA).
+*/
+@theme {
+  --color-cream: #faf8f5;
+  --color-sand: #f1ece4;
+  --color-charcoal: #1e1e1e;
+  --color-ink: #2a2826;
+  --color-stone: #6b6560;
+  --color-gold: #b8904f;
+  --color-gold-hover: #9c7740;
+  --color-gold-deep: #85632f;
+  --color-gold-deeper: #73552a;
+  --color-line: #e4ddd2;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-allura), cursive;
+
+  --container-site: 80rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Anchor targets clear the sticky header */
+  [id] {
+    scroll-margin-top: 9rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold-deep);
+  }
+  .on-dark .eyebrow,
+  .eyebrow-light {
+    color: var(--color-gold);
+  }
+
+  /* Long-form copy */
+  .prose-site {
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  .prose-site > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-site h2 {
+    font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
+    line-height: 1.2;
+    margin-top: 2.2em;
+    color: var(--color-charcoal);
+  }
+  .prose-site h3 {
+    font-size: 1.3rem;
+    line-height: 1.3;
+    margin-top: 1.8em;
+    color: var(--color-charcoal);
+  }
+  .prose-site h2 + *,
+  .prose-site h3 + * {
+    margin-top: 0.6em;
+  }
+  .prose-site a {
+    color: var(--color-gold-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .prose-site a:hover {
+    color: var(--color-gold-deeper);
+  }
+  .prose-site ul,
+  .prose-site ol {
+    padding-left: 1.25em;
+  }
+  .prose-site ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .prose-site ul > li {
+    position: relative;
+    padding-left: 1.5em;
+  }
+  .prose-site ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0.15em;
+    top: 0.72em;
+    width: 0.55em;
+    height: 1px;
+    background: var(--color-gold);
+  }
+  .prose-site ol {
+    list-style: decimal;
+  }
+  .prose-site li + li {
+    margin-top: 0.45em;
+  }
+  .prose-site strong {
+    color: var(--color-charcoal);
+    font-weight: 600;
+  }
+  .prose-site table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .prose-site th,
+  .prose-site td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .prose-site thead th {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    background: var(--color-sand);
+    color: var(--color-charcoal);
+  }
+
+  /* Gold hairline accent used under section headings */
+  .rule-gold {
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: var(--color-gold);
+  }
+}
+
+/* Scroll fade-ups: content is always visible without JS (the .js class is added by an inline script). */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Native <details> FAQ marker */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+dialog::backdrop {
+  background: rgb(20 20 20 / 0.92);
+}
