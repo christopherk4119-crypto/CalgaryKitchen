@@ -1,18 +1,8 @@
 import type { MetadataRoute } from "next";
-import { allRoutes } from "@/lib/nav";
-import { absoluteUrl } from "@/lib/site";
+import { routes } from "@/lib/routes";
+import { absoluteUrl, site } from "@/lib/site";
 
-// Update when content changes meaningfully.
-const lastModified = new Date("2026-11-20");
-
-const priority = (path: string) =>
-  path === "/" ? 1 : path === "/kitchen-renovation-cost-calgary/" ? 0.9 : path.split("/").length > 3 ? 0.6 : 0.8;
-
+// Generated from lib/routes.ts. lastmod = each page's real last-edit date (kept in that file), never build time.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return allRoutes.map((path) => ({
-    url: absoluteUrl(path),
-    lastModified,
-    changeFrequency: path.startsWith("/resources/") && path !== "/resources/" ? "yearly" : "monthly",
-    priority: priority(path),
-  }));
+  return routes.map((r) => ({ url: r.path === "/" ? site.domain : absoluteUrl(r.path) /* matches the homepage canonical exactly */, lastModified: new Date(`${r.lastmod}T00:00:00Z`) }));
 }

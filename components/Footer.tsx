@@ -1,69 +1,45 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck, Clock, House, Mail, MapPin, Phone } from "lucide-react";
-import { areaLinks, resourceLinks, serviceLinks } from "@/lib/nav";
-import { hoursLabel, mailHref, site, telHref } from "@/lib/site";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { routes } from "@/lib/routes";
+import { mailHref, site, telHref } from "@/lib/site";
 import logoFull from "@/public/images/logo-full.png";
 
-function FooterList({ title, links }: { title: string; links: { href: string; label: string }[] }) {
+const group = (g: string) => routes.filter((r) => r.group === g);
+
+function FooterList({ title, links }: { title: string; links: { path: string; label: string }[] }) {
   return (
-    <div>
-      <h2 className="eyebrow eyebrow-light">{title}</h2>
+    <nav aria-label={title}>
+      <p className="eyebrow eyebrow-light">{title}</p>
       <ul className="mt-5 space-y-2.5 text-sm">
         {links.map((l) => (
-          <li key={l.href}>
-            <Link href={l.href} className="text-white/75 transition-colors hover:text-white">
+          <li key={l.path}>
+            <Link href={l.path} className="text-white/75 transition-colors hover:text-white">
               {l.label}
             </Link>
           </li>
         ))}
       </ul>
-    </div>
+    </nav>
   );
 }
 
 export default function Footer() {
+  const { relatedBusiness: rb } = site;
   return (
     <footer className="on-dark bg-charcoal text-white" aria-label="Site footer">
-      {/* Footer bar (from the mockup) */}
-      <div className="border-b border-white/10">
-        <div className="container-site grid gap-5 py-6 text-sm md:grid-cols-3 md:items-center md:gap-0 md:divide-x md:divide-white/15">
-          <p className="flex items-center gap-3 md:pr-6">
-            <MapPin aria-hidden className="h-5 w-5 shrink-0 text-gold" strokeWidth={1.5} />
-            Proudly serving Calgary and surrounding communities
-          </p>
-          {/* Badge, NOT a star rating: this brand has no reviews yet. */}
-          <p className="flex items-center gap-3 md:justify-center md:px-6">
-            <BadgeCheck aria-hidden className="h-5 w-5 shrink-0 text-gold" strokeWidth={1.5} />
-            Real projects. Real reviews. Real results.
-          </p>
-          <p className="flex items-center gap-3 md:justify-end md:pl-6">
-            <House aria-hidden className="h-5 w-5 shrink-0 text-gold" strokeWidth={1.5} />
-            <span>
-              A division of{" "}
-              <a href={site.parent.url} className="font-semibold underline-offset-4 hover:underline" rel="noopener">
-                {site.parent.name}
-              </a>
-            </span>
-          </p>
-        </div>
-      </div>
-
       <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          {/* REPLACE WITH VECTOR/TRANSPARENT LOGO WHEN AVAILABLE (transparent PNG with black text, so it needs the light card) */}
-          <Link href="/" className="inline-block rounded-md bg-white p-3" aria-label={`${site.name}, home`}>
-            <Image src={logoFull} alt={`${site.name} logo`} sizes="220px" className="h-auto w-[200px]" />
+          <Link href="/" className="inline-block rounded-md bg-white p-3">
+            <Image src={logoFull} alt={`${site.name} logo`} sizes="200px" className="h-auto w-[180px]" />
           </Link>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/75">
-            Kitchen renovations and remodeling for Calgary homes. Thoughtful design, careful work and clear
-            quotes, from the first visit to the final walkthrough.
+            Kitchen remodeling in Calgary and area: cabinets, countertops, islands and backsplashes, plus bathroom and home renovations.
           </p>
           <address className="mt-6 space-y-3 text-sm not-italic">
-            <p className="font-heading text-base font-semibold text-white">{site.name}</p>
             <p>
-              <a href={telHref} className="flex items-center gap-3 text-white/85 hover:text-white">
-                <Phone aria-hidden className="h-4 w-4 text-gold" strokeWidth={1.5} /> {site.phoneDisplay}
+              <a href={telHref} className="flex items-center gap-3 text-base font-semibold text-white hover:text-gold">
+                <Phone aria-hidden className="h-4 w-4 text-gold" strokeWidth={1.75} /> {site.phone}
               </a>
             </p>
             <p>
@@ -72,26 +48,30 @@ export default function Footer() {
               </a>
             </p>
             <p className="flex items-center gap-3 text-white/85">
-              <MapPin aria-hidden className="h-4 w-4 text-gold" strokeWidth={1.5} /> {site.city}, {site.region}
+              <MapPin aria-hidden className="h-4 w-4 text-gold" strokeWidth={1.5} /> Serving {site.serviceAreas.join(", ")}
             </p>
-            {/* CONFIRM WITH CLIENT: hours */}
-            <p className="flex items-center gap-3 text-white/85">
-              <Clock aria-hidden className="h-4 w-4 text-gold" strokeWidth={1.5} /> {hoursLabel}
-            </p>
+            {site.hours ? <p className="text-white/85">{site.hours}</p> : null}
           </address>
         </div>
-        <FooterList title="Services" links={serviceLinks} />
-        <FooterList title="Service Areas" links={[...areaLinks, { href: "/service-areas/", label: "All service areas" }]} />
-        <FooterList
-          title="Resources"
-          links={[...resourceLinks, { href: "/about/", label: "About us" }, { href: "/contact/", label: "Request an estimate" }]}
-        />
+        <FooterList title="Kitchen remodeling" links={group("kitchen")} />
+        <FooterList title="More services" links={[...group("service"), { path: "/service-areas", label: "Service Areas" }]} />
+        <FooterList title="Company" links={[...group("company").filter((r) => r.path !== "/service-areas"), ...group("legal")]} />
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-site flex flex-col gap-2 py-6 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 {site.name}. All rights reserved.</p>
-          <p>Kitchen renovations in Calgary, Airdrie, Cochrane, Chestermere and Okotoks.</p>
+        <div className="container-site flex flex-col gap-2 py-6 pb-24 text-xs text-white/60 md:flex-row md:items-center md:justify-between lg:pb-6">
+          <p>
+            © {new Date().getFullYear()} {site.name}. A division of{" "}
+            {rb.url ? (
+              <a href={rb.url} className="underline-offset-4 hover:underline">
+                {rb.name}
+              </a>
+            ) : (
+              rb.name
+            )}
+            .
+          </p>
+          <p>Kitchen, bathroom and home renovations in {site.serviceAreas.join(", ")}.</p>
         </div>
       </div>
     </footer>

@@ -7,13 +7,13 @@ import { faqSchema, type Faq } from "@/lib/schema";
 export default function FaqSection({
   faqs,
   eyebrow = "Frequently asked questions",
-  title = "Questions we hear a lot.",
+  title,
   id = "faq",
   className = "bg-cream",
 }: {
   faqs: Faq[];
   eyebrow?: string;
-  title?: string;
+  title: string;
   id?: string;
   className?: string;
 }) {

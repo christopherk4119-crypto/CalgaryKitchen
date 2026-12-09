@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
-import { mainNav } from "@/lib/nav";
+import { nav } from "@/lib/routes";
 import { site, telHref } from "@/lib/site";
 import { isActive } from "./NavLinks";
 import { buttonClass } from "./Button";
@@ -14,8 +14,12 @@ export default function MobileMenu() {
   const pathname = usePathname() || "/";
   const btnRef = useRef<HTMLButtonElement>(null);
 
-  // Close on route change
-  useEffect(() => setOpen(false), [pathname]);
+  // Close when the route changes (covers back/forward too). Adjusting state during render, not in an effect.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -33,6 +37,22 @@ export default function MobileMenu() {
     };
   }, [open]);
 
+  const item = (path: string, label: string, sub = false) => {
+    const active = sub ? pathname === path : isActive(pathname, path);
+    return (
+      <li key={`${path}-${sub}`}>
+        <Link
+          href={path}
+          aria-current={pathname === path ? "page" : undefined}
+          onClick={() => setOpen(false)}
+          className={`flex items-center justify-between ${sub ? "py-2.5 pl-4 text-[0.95rem]" : "py-3.5 font-heading text-lg"} ${active ? "text-gold-deep" : "text-charcoal"}`}
+        >
+          {label}
+        </Link>
+      </li>
+    );
+  };
+
   return (
     <div className="lg:hidden">
       <button
@@ -47,36 +67,24 @@ export default function MobileMenu() {
         {open ? <X aria-hidden className="h-5 w-5" /> : <Menu aria-hidden className="h-5 w-5" />}
       </button>
 
-      <div
-        id="mobile-nav"
-        hidden={!open}
-        className="fixed inset-x-0 top-[var(--header-h,76px)] bottom-0 z-40 overflow-y-auto border-t border-line bg-cream"
-      >
-        <nav aria-label="Mobile" className="container-site py-6">
+      <div id="mobile-nav" hidden={!open} className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t border-line bg-cream">
+        <nav aria-label="Mobile" className="container-site py-4">
           <ul className="divide-y divide-line">
-            {mainNav.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setOpen(false)}
-                    className={`flex items-center justify-between py-4 font-heading text-lg ${active ? "text-gold-deep" : "text-charcoal"}`}
-                  >
-                    {item.label}
-                    {active ? <span aria-hidden className="h-[2px] w-6 bg-gold" /> : null}
-                  </Link>
-                </li>
-              );
-            })}
+            <li>
+              <ul className="pb-2">
+                {item(nav.kitchen.path, nav.kitchen.label)}
+                {nav.kitchen.children.slice(1).map((c) => item(c.path, c.label, true))}
+              </ul>
+            </li>
+            {nav.items.map((i) => item(i.path, i.label))}
+            {item("/service-areas", "Service Areas")}
           </ul>
-          <div className="mt-8 grid gap-3">
-            <a href={telHref} className={buttonClass("outline")}>
-              <Phone aria-hidden className="h-4 w-4" strokeWidth={1.75} /> Call {site.phoneDisplay}
+          <div className="mt-6 grid gap-3 pb-24">
+            <a href={telHref} className={buttonClass("gold")}>
+              <Phone aria-hidden className="h-4 w-4" strokeWidth={2} /> Call {site.phone}
             </a>
-            <Link href="/contact/" onClick={() => setOpen(false)} className={buttonClass("gold")}>
-              Request an estimate
+            <Link href="/contact#estimate" onClick={() => setOpen(false)} className={buttonClass("outline")}>
+              Get a Free Estimate
             </Link>
           </div>
         </nav>

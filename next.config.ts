@@ -1,14 +1,26 @@
 import type { NextConfig } from "next";
+import { legacyRedirects } from "./lib/routes";
 
 const nextConfig: NextConfig = {
-  trailingSlash: true,
+  trailingSlash: false,
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [70, 75],
-    // Photos are stored locally in /public/images. If you switch to Unsplash URLs,
-    // add: remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }]
+  },
+  async redirects() {
+    return [
+      // www → bare domain (canonical host). Vercel's domain setting should do this too; this is the backstop.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.calgarykitchenremodeling.com" }],
+        destination: "https://calgarykitchenremodeling.com/:path*",
+        statusCode: 301,
+      },
+      // Old URLs from the first demo build
+      ...legacyRedirects.map(([source, destination]) => ({ source, destination, statusCode: 301 as const })),
+    ];
   },
 };
 

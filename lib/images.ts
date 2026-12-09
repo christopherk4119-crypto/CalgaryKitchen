@@ -1,49 +1,29 @@
-// STOCK PHOTOS — REPLACE WITH REAL PROJECT PHOTOS
-// Max 8 stock photos, reused across the site. Sources in /public/images/CREDITS.md.
-// Static imports give next/image the real width/height (no layout shift) and a blur placeholder.
-import hero from "@/public/images/calgary-kitchen-renovation-hero.jpg";
-import before from "@/public/images/kitchen-before-dated-oak-cabinets.jpg";
-import after from "@/public/images/kitchen-after-bright-white-modern.jpg";
-import shelves from "@/public/images/white-kitchen-open-wood-shelves.jpg";
-import cabinets from "@/public/images/custom-wood-kitchen-cabinets.jpg";
-import quartz from "@/public/images/quartz-countertop-backsplash-detail.jpg";
-import island from "@/public/images/kitchen-island-seating.jpg";
-import classic from "@/public/images/classic-cozy-kitchen.jpg";
+// STOCK PHOTOS (Unsplash) — used as illustrations only, never captioned or described as our projects.
+// REPLACE WITH REAL PROJECT PHOTOS as soon as the owner supplies them (see NEEDS-CONFIRMATION.md).
+// Each photo lives on the page it depicts. Sources: public/images/CREDITS.md
+import hero from "@/public/images/white-kitchen-island-black-pendant-lights.webp";
+import dated from "@/public/images/dated-kitchen-honey-oak-cabinets.webp";
+import shaker from "@/public/images/bright-white-shaker-kitchen-grey-island.webp";
+import subway from "@/public/images/white-subway-tile-backsplash-wood-shelves.webp";
+import cabinets from "@/public/images/wood-and-black-built-in-kitchen-cabinets.webp";
+import quartz from "@/public/images/white-quartz-countertop-brass-faucet.webp";
+import island from "@/public/images/kitchen-island-quartz-top-bar-stools.webp";
+import farmhouse from "@/public/images/farmhouse-kitchen-two-tone-cabinets.webp";
+import bathroom from "@/public/images/modern-bathroom-freestanding-tub-grey-tile.webp";
+import living from "@/public/images/open-plan-living-room-wood-feature-wall.webp";
 import type { StaticImageData } from "next/image";
 
 export type Photo = { src: StaticImageData; alt: string };
 
 export const photos = {
-  hero: {
-    src: hero,
-    alt: "Bright modern kitchen with white cabinets, a large island with wood stools and black pendant lights",
-  },
-  before: {
-    src: before,
-    alt: "Dated kitchen with honey-oak cabinets, tiled counters and patterned wallpaper before a renovation",
-  },
-  after: {
-    src: after,
-    alt: "Bright white modern kitchen with shaker cabinets, a grey island and stainless steel appliances",
-  },
-  shelves: {
-    src: shelves,
-    alt: "White subway-tile kitchen wall with open floating wood shelves holding dishes and cookware",
-  },
-  cabinets: {
-    src: cabinets,
-    alt: "Floor-to-ceiling wood-grain and matte black kitchen cabinetry with a glass-front display unit",
-  },
-  quartz: {
-    src: quartz,
-    alt: "Close-up of a white quartz countertop with a brass faucet, wood stools and a tiled backsplash",
-  },
-  island: {
-    src: island,
-    alt: "White shaker-style kitchen with a quartz-topped island, wood panelling and bar stool seating",
-  },
-  classic: {
-    src: classic,
-    alt: "Cozy classic kitchen with a farmhouse sink, white subway tile, dark lower cabinets and warm wood accents",
-  },
+  hero: { src: hero, alt: "Bright kitchen with white cabinets, a white waterfall island, wood stools and three black pendant lights" },
+  dated: { src: dated, alt: "Dated kitchen with honey-oak cabinets, tiled counters and patterned wallpaper" },
+  shaker: { src: shaker, alt: "White shaker-style kitchen with a grey island, quartz counters and stainless steel appliances" },
+  subway: { src: subway, alt: "White subway tile backsplash with two floating wood shelves holding dishes and cookware" },
+  cabinets: { src: cabinets, alt: "Floor-to-ceiling wood-grain and matte black built-in kitchen cabinets with a glass display unit" },
+  quartz: { src: quartz, alt: "White quartz countertop with a brass faucet, a bowl of fruit and wood bar stools" },
+  island: { src: island, alt: "Kitchen island with a white quartz top, walnut panelling and wood bar stools, in front of white shaker cabinets" },
+  farmhouse: { src: farmhouse, alt: "Farmhouse-style kitchen with a white apron sink, black lower cabinets, white subway tile and a stainless range hood" },
+  bathroom: { src: bathroom, alt: "Modern bathroom with grey stone-look tile, a freestanding tub, two black vessel sinks and a wood vanity" },
+  living: { src: living, alt: "Open-plan living room with a wood feature wall, grey sofa and the kitchen visible behind" },
 } satisfies Record<string, Photo>;

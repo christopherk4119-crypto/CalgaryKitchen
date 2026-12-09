@@ -1,153 +1,121 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
-import Breadcrumbs from "@/components/Breadcrumbs";
-import Button from "@/components/Button";
-import ContentLayout from "@/components/ContentLayout";
-import CtaBand from "@/components/CtaBand";
+import PageHero from "@/components/PageHero";
 import FaqSection from "@/components/FaqSection";
-import RelatedLinks from "@/components/RelatedLinks";
+import QuoteSection from "@/components/QuoteSection";
 import { photos } from "@/lib/images";
 import type { Faq } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
-const path = "/kitchen-renovation-cost-calgary/";
+const path = "/kitchen-renovation-cost-calgary";
+const { tiers } = site.pricing;
+const hasPrices = !!(tiers.budget && tiers.midRange && tiers.highEnd);
 
+// The "Price Guide" title is only honest once the owner has confirmed real numbers (see NEEDS-CONFIRMATION.md).
 export const metadata = buildMetadata({
-  title: "Kitchen Renovation Cost Calgary | 2026 Cost Guide",
+  title: hasPrices ? "Kitchen Renovation Cost Calgary | 2027 Price Guide" : "Kitchen Renovation Cost Calgary | What Drives Price",
   description:
-    "How much does a kitchen renovation cost in Calgary? What drives the price, three budget tiers, ways to save and timelines. Get an exact, written quote.",
+    "Kitchen renovation cost in Calgary: budget, mid-range and high-end tiers, what drives the price and how to save. Free estimates: (825) 454-7888.",
   path,
 });
 
-// CONFIRM WITH CLIENT: real Calgary price ranges for each tier. Do NOT publish invented numbers.
-const tiers = [
+const tierCards = [
   {
-    name: "Refresh",
-    range: "$XX,000 – $XX,000", // CONFIRM WITH CLIENT: real Calgary price ranges
-    summary: "Keep the layout and cabinet boxes. Update the surfaces you see.",
-    items: ["Cabinet painting or refacing", "New hardware", "New backsplash", "Lighting upgrades", "Minor repairs and paint"],
+    name: "Budget refresh",
+    price: tiers.budget,
+    summary: "Keep the layout and cabinet boxes; update what you see.",
+    items: ["Cabinet painting or refacing", "New hardware and faucet", "Laminate or entry-level quartz counters", "New backsplash", "Lighting updates"],
   },
   {
     name: "Mid-range remodel",
-    range: "$XX,000 – $XX,000", // CONFIRM WITH CLIENT: real Calgary price ranges
-    summary: "New cabinets and countertops in the same layout.",
-    items: ["New cabinets (IKEA or semi-custom)", "Quartz or granite countertops", "New sink, faucet and backsplash", "Lighting updates", "Plumbing and electrical stay largely in place"],
-    featured: true,
+    price: tiers.midRange,
+    summary: "All-new cabinets and counters in the same layout.",
+    items: ["New semi-custom or IKEA cabinets", "Quartz or granite countertops", "New sink, faucet and backsplash", "Under-cabinet and pot lighting", "Plumbing stays largely where it is"],
   },
   {
-    name: "Full custom renovation",
-    range: "$XX,000 – $XX,000", // CONFIRM WITH CLIENT: real Calgary price ranges
+    name: "High-end renovation",
+    price: tiers.highEnd,
     summary: "Change the layout and build exactly what you want.",
-    items: ["Layout changes, possibly walls", "Custom cabinetry", "Premium countertops and finishes", "Relocated plumbing, gas and electrical", "New flooring and full lighting plan"],
+    items: ["Layout changes, possibly removing a wall", "Custom cabinetry and an island", "Premium counters and finishes", "Relocated plumbing, gas and electrical", "New flooring and a full lighting plan"],
   },
 ];
 
-const toc = [
-  { href: "#price-tiers", label: "Kitchen renovation price tiers" },
-  { href: "#what-drives-cost", label: "What drives the cost" },
-  { href: "#ways-to-save", label: "Ways to save" },
-  { href: "#timeline", label: "Typical timeline" },
-  { href: "#cost-faq", label: "Cost FAQ" },
-  { href: "#exact-quote", label: "Get an exact quote" },
-];
+const example = site.projects.find((p) => p.cost);
 
 const faqs: Faq[] = [
   {
-    q: "How much does a kitchen renovation cost in Calgary?",
-    a: "It depends on the size of the kitchen, whether the layout changes, and the cabinets, countertops and appliances you choose. A refresh costs far less than a full custom renovation. The fastest way to an accurate number is an in-home visit and a written, itemized quote.",
-  },
-  {
     q: "What is the most expensive part of a kitchen renovation?",
-    a: "Cabinets are usually the largest single cost, followed by countertops and labour. Moving plumbing, gas or electrical, or removing walls, can also add significantly.",
-  },
-  {
-    q: "Is a kitchen renovation worth it when selling a home?",
-    a: "Kitchens are one of the rooms buyers care most about. A well-planned, neutral update can help a home show better. If you're renovating mainly to sell, a refresh or mid-range remodel is usually the smarter spend than a full custom kitchen.",
+    a: "Cabinets are usually the largest single cost, followed by countertops and labour. Moving plumbing, gas or electrical, or removing a wall, can add significantly.",
   },
   {
     q: "Should I set aside a contingency budget?",
-    a: "Yes. Older homes in particular can hide surprises behind walls and under floors. Setting aside a contingency of 10 to 15 percent of your budget means an unexpected repair won't derail the project.",
+    a: "Yes. Older homes especially can hide problems behind walls and under floors. Many homeowners set aside 10 to 15 percent of the budget so a surprise repair doesn't derail the project.",
   },
   {
-    q: "Do you offer free estimates?",
-    a: "Yes. We visit, look at your kitchen, talk through what you want, and then give you a written quote. There's no obligation.",
+    q: "Is it cheaper to keep the same layout?",
+    a: "Yes. Keeping the sink, range and dishwasher where they are avoids moving plumbing, gas and wiring, which is one of the biggest ways to control cost.",
   },
   {
-    q: "Does the quote include permits?",
-    a: "We'll confirm what permits your project needs during the quote stage and tell you how they're handled, so they're accounted for in your budget and schedule.",
+    q: "Are IKEA cabinets really cheaper?",
+    a: "The cabinets usually are, though assembly and installation take longer than pre-assembled cabinets. Our custom vs IKEA guide goes through the trade-offs.",
+  },
+  {
+    q: "Is the estimate free?",
+    a: "Yes. We visit, measure, talk through what you want, and then give you a written estimate. There's no obligation.",
   },
 ];
 
-export default function CostGuidePage() {
+export default function CostPage() {
   return (
     <>
-      {/* Lighter hero: the H1 and TOC are the point of this page */}
-      <section className="border-b border-line bg-sand">
-        <div className="container-site grid gap-12 py-14 md:py-20 lg:grid-cols-[1.25fr_1fr] lg:items-center">
-          <div>
-            <Breadcrumbs items={[{ name: "Kitchen Renovation Costs", path }]} />
-            <p className="eyebrow mt-8">Kitchen renovation costs in Calgary</p>
-            <h1 className="mt-4 text-[clamp(2.1rem,1.4rem+2.6vw,3.4rem)] leading-[1.08] text-charcoal">
-              How Much Does a Kitchen Renovation Cost in Calgary?
-            </h1>
-            <span className="rule-gold mt-6" aria-hidden />
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone">
-              An honest guide to what drives the cost of a kitchen renovation in Calgary, three realistic budget tiers, smart ways to
-              save, and how long it all takes.
-            </p>
-            <nav aria-label="Table of contents" className="mt-8 rounded-[3px] border border-line bg-white p-6">
-              <p className="eyebrow">In this guide</p>
-              <ol className="mt-4 grid gap-x-8 gap-y-2.5 text-[0.95rem] sm:grid-cols-2">
-                {toc.map((t, i) => (
-                  <li key={t.href} className="flex gap-3">
-                    <span className="font-heading text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
-                    <Link href={t.href} className="text-ink underline-offset-4 hover:text-gold-deep hover:underline">
-                      {t.label}
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          </div>
-          <div className="relative hidden aspect-[4/5] overflow-hidden rounded-[3px] lg:block">
-            <Image src={photos.shelves.src} alt={photos.shelves.alt} fill priority sizes="(min-width: 1024px) 40vw, 0px" className="object-cover" />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Kitchen renovation cost guide"
+        title="How Much Does a Kitchen Renovation Cost in Calgary?"
+        intro={
+          <p>
+            Kitchen renovation cost in Calgary depends far more on what you change than on the size of the room. This
+            guide explains the three broad budget levels, what pushes a project up or down, and how to get a number
+            you can rely on. For the full picture of what we do, see{" "}
+            <Link href="/kitchen-remodeling">kitchen renovations in Calgary</Link>.
+          </p>
+        }
+        photo={photos.dated}
+        crumbs={[
+          { name: "Kitchen Remodeling", path: "/kitchen-remodeling" },
+          { name: "Kitchen Renovation Cost", path },
+        ]}
+      />
 
-      {/* Tiers */}
-      <section id="price-tiers" aria-labelledby="price-tiers-heading" className="bg-white py-20">
+      <section aria-labelledby="tiers-heading" className="bg-white py-20 md:py-24">
         <div className="container-site">
-          <p className="eyebrow">Price tiers</p>
-          <h2 id="price-tiers-heading" className="mt-3 text-[clamp(1.85rem,1.3rem+1.9vw,2.6rem)] leading-tight text-charcoal">
-            Three levels of kitchen renovation
+          <p className="eyebrow">Budget levels</p>
+          <h2 id="tiers-heading" className="mt-3 text-[clamp(1.85rem,1.3rem+1.9vw,2.6rem)] leading-tight text-charcoal">
+            Budget, mid-range and high-end kitchen renovations
           </h2>
           <span className="rule-gold mt-5" aria-hidden />
           <p className="mt-5 max-w-3xl text-stone">
-            These ranges are a starting point for planning, not a quote. Your kitchen&apos;s size, condition and the finishes you choose
-            will move the number. That&apos;s why we always quote in writing after a visit.
+            {hasPrices
+              ? "These ranges are a starting point for planning, not a quote. Your kitchen's size, condition and finishes will move the number, which is why we always quote in writing after a visit."
+              : "What separates these levels is scope: how much is replaced, and whether anything moves. Your written estimate puts a real number on your kitchen."}
           </p>
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {tiers.map((t) => (
-              <article
-                key={t.name}
-                className={`relative flex flex-col rounded-[3px] border p-8 ${t.featured ? "on-dark border-charcoal bg-charcoal text-white" : "border-line bg-cream"}`}
-              >
-                {t.featured ? (
-                  <span className="absolute -top-3 left-8 rounded-[2px] bg-gold px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-charcoal">
-                    Same layout, all new
-                  </span>
+            {tierCards.map((t) => (
+              <article key={t.name} className="flex flex-col rounded-[3px] border border-line bg-cream p-8">
+                <h3 className="text-2xl text-charcoal">{t.name}</h3>
+                <p className="mt-2 text-sm text-stone">{t.summary}</p>
+                {t.price ? (
+                  <>
+                    <p className="mt-6 font-heading text-3xl font-semibold text-gold-deep">{t.price}</p>
+                    <p className="mt-1 text-xs text-stone">Typical range before tax. Confirmed by written estimate.</p>
+                  </>
                 ) : null}
-                <h3 className={`text-2xl ${t.featured ? "text-white" : "text-charcoal"}`}>{t.name}</h3>
-                <p className={`mt-2 text-sm ${t.featured ? "text-white/75" : "text-stone"}`}>{t.summary}</p>
-                <p className={`mt-6 font-heading text-3xl font-semibold ${t.featured ? "text-gold" : "text-gold-deep"}`}>{t.range}</p>
-                <p className={`mt-1 text-xs ${t.featured ? "text-white/60" : "text-stone"}`}>Typical range, before taxes. Confirmed by written quote.</p>
                 <ul className="mt-6 space-y-2.5 text-[0.95rem]">
                   {t.items.map((i) => (
-                    <li key={i} className="flex gap-3">
-                      <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={2} />
-                      <span className={t.featured ? "text-white/90" : "text-ink"}>{i}</span>
+                    <li key={i} className="flex gap-3 text-ink">
+                      <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" strokeWidth={2} />
+                      {i}
                     </li>
                   ))}
                 </ul>
@@ -157,142 +125,102 @@ export default function CostGuidePage() {
         </div>
       </section>
 
-      <ContentLayout asideLinks={toc}>
-        <h2 id="what-drives-cost" className="!mt-0">
-          What drives the cost of a kitchen renovation
-        </h2>
-        <p>Two kitchens of the same size can cost very different amounts. These are the factors that make the biggest difference.</p>
-
-        <h3>1. Size of the kitchen</h3>
-        <p>
-          More linear feet of wall means more cabinets, more countertop and more backsplash. An island adds cabinets and counter on its
-          own. Size is a starting point, but it&apos;s rarely the biggest variable.
-        </p>
-        <h3>2. Layout changes</h3>
-        <p>
-          Keeping your sink, range and fridge where they are is the single biggest way to control cost. Moving them, or removing a wall,
-          adds plumbing, electrical, possibly structural work, drywall and flooring repairs, and time.
-        </p>
-        <h3>3. Cabinets</h3>
-        <p>
-          Usually the largest line in the budget. IKEA, semi-custom and custom cabinets sit at very different price points. Read{" "}
-          <Link href="/cabinets/">our guide to cabinet options</Link> to see how they compare.
-        </p>
-        <h3>4. Countertops</h3>
-        <p>
-          Laminate, quartz, granite and porcelain differ in cost per square foot, and fabrication details (thickness, edge profile,
-          waterfall ends, cut-outs) add up. Compare them on our <Link href="/countertops-backsplashes/">countertops and backsplashes</Link>{" "}
-          page.
-        </p>
-        <h3>5. Appliances</h3>
-        <p>
-          Appliances can range from modest to more than the rest of the kitchen combined. Built-in and panel-ready appliances also need
-          specific cabinetry. Choose them early, because cabinet sizes depend on them.
-        </p>
-        <h3>6. Plumbing and electrical moves</h3>
-        <p>
-          New circuits for induction cooktops, island outlets, under-cabinet lighting, a pot filler or a relocated sink all add labour
-          and materials. Older homes may also need updates to bring wiring or venting up to current requirements.
-        </p>
-        <h3>7. Permits</h3>
-        <p>
-          Some kitchen work needs permits, especially plumbing, electrical, gas and structural changes. We&apos;ll confirm what permits
-          your project needs and include them in your quote and schedule.
-        </p>
-        <h3>8. Flooring</h3>
-        <p>
-          If cabinets move or the old floor runs under them, flooring may need replacing too, and often that means continuing into
-          adjoining rooms so the main floor matches.
-        </p>
-
-        <h2 id="ways-to-save">Ways to save on your kitchen renovation</h2>
-        <ul>
-          <li>
-            <strong>Keep the layout.</strong> Leaving plumbing and appliances in place saves more than any other decision.
-          </li>
-          <li>
-            <strong>Mix cabinet tiers.</strong> IKEA or semi-custom boxes with upgraded doors, or semi-custom with a custom island.
-          </li>
-          <li>
-            <strong>Spend on what you touch.</strong> Good drawers, hinges and a great faucet matter more day to day than a fancy range
-            hood.
-          </li>
-          <li>
-            <strong>Use quartz remnants</strong> for small islands, bathroom vanities or a coffee bar.
-          </li>
-          <li>
-            <strong>Make decisions early.</strong> Changes after ordering are the most expensive thing in any renovation.
-          </li>
-          <li>
-            <strong>Refresh instead of replace</strong> if your cabinet boxes are solid. See our{" "}
-            <Link href="/kitchen-renovations/#renovation-types">refresh vs remodel overview</Link>.
-          </li>
-        </ul>
-
-        <h2 id="timeline">Typical kitchen renovation timeline</h2>
-        {/* CONFIRM WITH CLIENT: typical durations for their projects */}
-        <p>Every project is different, but most kitchen renovations follow this rhythm:</p>
-        <div className="overflow-x-auto">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Stage</th>
-                <th scope="col">What happens</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Consultation &amp; design</td>
-                <td>Visit, measurements, layout and material choices, written quote.</td>
-              </tr>
-              <tr>
-                <td>Ordering &amp; lead time</td>
-                <td>Cabinets and materials are ordered. Your kitchen stays usable while you wait.</td>
-              </tr>
-              <tr>
-                <td>Demolition &amp; rough-ins</td>
-                <td>Old kitchen removed; plumbing and electrical roughed in; inspections if required.</td>
-              </tr>
-              <tr>
-                <td>Cabinets &amp; countertops</td>
-                <td>Cabinets installed, counters templated, fabricated and installed.</td>
-              </tr>
-              <tr>
-                <td>Finishing</td>
-                <td>Backsplash, lighting, fixtures, appliances, paint and touch-ups.</td>
-              </tr>
-              <tr>
-                <td>Final walkthrough</td>
-                <td>We go through every detail together and fix anything that isn&apos;t right.</td>
-              </tr>
-            </tbody>
-          </table>
+      <section aria-labelledby="drivers-heading" className="py-20 md:py-24">
+        <div className="container-site grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+          <div className="prose-site">
+            <h2 id="drivers-heading" className="!mt-0">
+              What drives the cost of a kitchen renovation
+            </h2>
+            <ul>
+              <li>
+                <strong>Cabinets.</strong> Usually the biggest line. Custom costs more than semi-custom, which costs
+                more than IKEA. Drawers, pull-outs and organisers add up. See{" "}
+                <Link href="/kitchen-cabinets-calgary">kitchen cabinets</Link>.
+              </li>
+              <li>
+                <strong>Countertops.</strong> Material, square footage, seams, edges and cut-outs. See{" "}
+                <Link href="/kitchen-countertops-calgary">countertop options</Link>.
+              </li>
+              <li>
+                <strong>Layout changes.</strong> Moving the sink, range or dishwasher means moving plumbing, gas and
+                wiring, with permits and inspections.
+              </li>
+              <li>
+                <strong>Walls.</strong> Opening a kitchen to the living room can mean an engineered beam and a
+                building permit.
+              </li>
+              <li>
+                <strong>Surprises behind the walls.</strong> Old wiring, water damage or asbestos in older homes.
+              </li>
+              <li>
+                <strong>Extras.</strong> An <Link href="/kitchen-islands-calgary">island</Link>, new flooring,
+                lighting and a full-height <Link href="/kitchen-backsplash-calgary">backsplash</Link>.
+              </li>
+            </ul>
+          </div>
+          <figure>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[3px] bg-sand">
+              <Image src={photos.shaker.src} alt={photos.shaker.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            </div>
+            <figcaption className="mt-2 text-xs text-stone">Example photo for illustration.</figcaption>
+          </figure>
         </div>
-        <p>
-          A refresh can take a week or two on site. A full renovation takes several weeks of on-site work, plus the lead time for
-          cabinets and counters before we start. For a step-by-step plan, see our{" "}
-          <Link href="/resources/kitchen-renovation-planning-checklist/">kitchen renovation planning checklist</Link>.
-        </p>
+      </section>
 
-        <h2 id="exact-quote">Get an exact quote for your kitchen</h2>
-        <p>
-          Online ranges can only take you so far. The real number depends on your kitchen, your home and your choices. We&apos;ll visit,
-          measure, listen, and give you a clear, itemized quote, so you can make a confident decision.
-        </p>
-        <div className="not-prose !mt-8">
-          <Button href="/contact/">Get my exact quote</Button>
+      <section aria-labelledby="save-heading" className="bg-sand py-20 md:py-24">
+        <div className="container-site prose-site max-w-3xl">
+          <h2 id="save-heading" className="!mt-0">
+            Ways to lower the cost
+          </h2>
+          <ol>
+            <li>
+              <strong>Keep the layout.</strong> Leaving plumbing and gas where they are is the single biggest saving.
+            </li>
+            <li>
+              <strong>Reface or paint sound cabinets</strong> instead of replacing them.
+            </li>
+            <li>
+              <strong>Consider IKEA boxes with upgraded doors.</strong> Read{" "}
+              <Link href="/custom-vs-ikea-cabinets-calgary">custom vs IKEA cabinets</Link> first.
+            </li>
+            <li>
+              <strong>Spend on what you touch.</strong> Counters, drawers and the faucet get used daily; spend there
+              and save on things you don&apos;t.
+            </li>
+            <li>
+              <strong>Decide before demolition.</strong> Changes mid-project cost the most. Finalise finishes and
+              order long-lead items first.
+            </li>
+            <li>
+              <strong>Keep a contingency.</strong> It doesn&apos;t lower the cost, but it stops a surprise becoming a
+              crisis.
+            </li>
+          </ol>
         </div>
-      </ContentLayout>
+      </section>
 
-      <FaqSection faqs={faqs} id="cost-faq" eyebrow="Cost FAQ" title="Kitchen renovation cost questions." className="bg-sand" />
-      <CtaBand title="Want a real number for your kitchen?" text="Book a free visit. We'll measure, talk through options at different budgets, and give you a written, itemized quote." />
-      <RelatedLinks
-        links={[
-          { href: "/kitchen-renovations/", title: "Kitchen renovations", text: "What's included in a full kitchen remodel." },
-          { href: "/cabinets/", title: "Cabinets", text: "Custom, semi-custom and IKEA: the biggest cost decision." },
-          { href: "/countertops-backsplashes/", title: "Countertops", text: "Quartz, granite, porcelain and laminate compared." },
-          { href: "/resources/kitchen-renovation-planning-checklist/", title: "Planning checklist", text: "Timeline, budget and what to expect, step by step." },
-        ]}
+      {example ? (
+        <section aria-labelledby="example-heading" className="bg-white py-20 md:py-24">
+          <div className="container-site grid gap-12 lg:grid-cols-2 lg:items-center">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[3px] bg-sand">
+              <Image src={example.after.src} alt={example.after.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            </div>
+            <div>
+              <p className="eyebrow">Real project</p>
+              <h2 id="example-heading" className="mt-3 text-3xl text-charcoal">
+                {example.title}, {example.community}
+              </h2>
+              <p className="mt-4 font-heading text-2xl font-semibold text-gold-deep">{example.cost}</p>
+              <p className="mt-4 text-stone">{example.summary}</p>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <FaqSection faqs={faqs} eyebrow="FAQ" title="Kitchen budget questions" />
+      <QuoteSection
+        title="Get a real number for your kitchen"
+        text="A guide can only go so far. We'll visit, measure and give you a written, itemised estimate based on your kitchen and your choices."
       />
     </>
   );

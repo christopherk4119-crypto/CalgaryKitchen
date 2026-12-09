@@ -54,8 +54,8 @@ export function renderOg({ title, eyebrow }: { title: string; eyebrow: string })
           <div style={{ marginTop: 34, width: 90, height: 3, background: "#B8904F", display: "flex" }} />
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "rgba(250,248,245,0.7)" }}>
-          <div style={{ display: "flex" }}>calgarykitchenremodeling.ca</div>
-          <div style={{ display: "flex" }}>{`A division of ${site.parent.name}`}</div>
+          <div style={{ display: "flex" }}>{site.domain.replace("https://", "")}</div>
+          <div style={{ display: "flex" }}>{`A division of ${site.relatedBusiness.name}`}</div>
         </div>
       </div>
     ),
