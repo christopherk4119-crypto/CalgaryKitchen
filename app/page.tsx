@@ -12,6 +12,7 @@ import { routes } from "@/lib/routes";
 import type { Faq } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { site, trustClaims } from "@/lib/site";
+import PageSchema from "@/components/PageSchema";
 
 export const metadata = buildMetadata({
   title: "Calgary Kitchen Remodeling | Renovations & Cabinets",
@@ -270,6 +271,7 @@ export default function HomePage() {
         title="Get a free kitchen remodeling estimate"
         text="Call us, or send the form with a few photos of your kitchen. We'll get back to you to talk it through and book a visit."
       />
+      <PageSchema path={"/"} name="Kitchen Remodeling in Calgary" description={metadata.description as string} />
     </>
   );
 }

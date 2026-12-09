@@ -3,6 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import QuoteForm from "@/components/QuoteForm";
 import { buildMetadata } from "@/lib/seo";
 import { mailHref, site, telHref } from "@/lib/site";
+import PageSchema from "@/components/PageSchema";
 
 const path = "/contact";
 
@@ -53,6 +54,7 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
+      <PageSchema path={path} name="Get a Free Renovation Estimate" description={metadata.description as string} />
     </section>
   );
 }

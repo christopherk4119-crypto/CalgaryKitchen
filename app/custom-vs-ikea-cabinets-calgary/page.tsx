@@ -6,7 +6,14 @@ import QuoteSection from "@/components/QuoteSection";
 import { photos } from "@/lib/images";
 import type { Faq } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
+import PageSchema from "@/components/PageSchema";
+import QuickAnswer from "@/components/QuickAnswer";
+import { route } from "@/lib/routes";
 
+const answer = {
+  q: "Are IKEA or custom kitchen cabinets better?",
+  a: "IKEA cabinets cost the least and suit simple, rectangular kitchens and modern flat-panel styles, especially with third-party doors. Custom cabinets cost the most but fit any space exactly in any finish, which matters in older homes with uneven walls or if you plan to stay long-term. Semi-custom cabinets sit in between and suit most family kitchens.",
+};
 const path = "/custom-vs-ikea-cabinets-calgary";
 
 export const metadata = buildMetadata({
@@ -63,6 +70,7 @@ export default function CustomVsIkeaPage() {
           { name: "Custom vs IKEA Cabinets", path },
         ]}
       />
+      <QuickAnswer q={answer.q} a={answer.a} updated={route(path).lastmod} />
 
       <section aria-labelledby="compare-heading" className="bg-white py-20 md:py-24">
         <div className="container-site prose-site max-w-4xl">
@@ -165,6 +173,7 @@ export default function CustomVsIkeaPage() {
         title="Not sure which cabinets suit your kitchen?"
         text="We'll look at your space and budget and tell you honestly whether IKEA, semi-custom or custom makes sense, then give you a written estimate."
       />
+      <PageSchema path={path} name="Custom vs IKEA Cabinets: Which Is Right for Your Calgary Kitchen?" description={metadata.description as string} answer={answer} />
     </>
   );
 }

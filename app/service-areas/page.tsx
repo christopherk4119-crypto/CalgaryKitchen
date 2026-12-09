@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 import QuoteSection from "@/components/QuoteSection";
 import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import PageSchema from "@/components/PageSchema";
 
 const path = "/service-areas";
 
@@ -62,6 +63,7 @@ export default function ServiceAreasPage() {
         </div>
       </section>
       <QuoteSection title="Check if we cover your area" text="Tell us your community and a little about the project, and we'll let you know and arrange a visit." />
+      <PageSchema path={path} name="Kitchen Renovations in Calgary & Nearby Communities" description={metadata.description as string} />
     </>
   );
 }

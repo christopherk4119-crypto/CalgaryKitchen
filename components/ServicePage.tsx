@@ -6,6 +6,8 @@ import ProcessSteps from "./ProcessSteps";
 import FaqSection from "./FaqSection";
 import QuoteSection from "./QuoteSection";
 import JsonLd from "./JsonLd";
+import PageSchema from "./PageSchema";
+import QuickAnswer from "./QuickAnswer";
 import SectionHeading from "./SectionHeading";
 import { route } from "@/lib/routes";
 import { serviceSchema } from "@/lib/schema";
@@ -24,6 +26,7 @@ export default function ServicePage({ s }: { s: Service }) {
   return (
     <>
       <PageHero eyebrow={s.eyebrow} title={s.h1} intro={s.intro} photo={s.photo} crumbs={crumbs} />
+      <QuickAnswer q={s.answer.q} a={s.answer.a} />
 
       {/* What's included / not included */}
       <section aria-labelledby="included-heading" className="py-20 md:py-24">
@@ -124,6 +127,7 @@ export default function ServicePage({ s }: { s: Service }) {
       <FaqSection faqs={s.faqs.items} eyebrow="FAQ" title={s.faqs.heading} className="bg-cream" />
       <QuoteSection title={s.cta.title} text={s.cta.text} />
 
+      <PageSchema path={s.path} name={s.h1} description={s.description} answer={s.answer} />
       <JsonLd data={serviceSchema({ name: s.schema.name, serviceType: s.schema.serviceType, description: s.description, path: s.path, startingPrice: price })} />
     </>
   );

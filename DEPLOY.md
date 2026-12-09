@@ -39,6 +39,7 @@ Do all of these against the **live** domain, not a preview URL:
 - [ ] `https://www.calgarykitchenremodeling.com/about` 301s to `https://calgarykitchenremodeling.com/about`.
 - [ ] An old URL like `/cabinets` 301s to `/kitchen-cabinets-calgary`.
 - [ ] View source on a service page: `<link rel="canonical">` is its own path on the bare domain, `<meta name="robots" content="index, follow…">`.
+- [ ] `https://calgarykitchenremodeling.com/llms.txt` loads, and robots.txt lists the AI crawlers with `Allow: /`.
 - [ ] Call the number from a phone using the header button and the sticky bottom bar.
 
 ## 4. Then submit
@@ -49,3 +50,18 @@ Do all of these against the **live** domain, not a preview URL:
 3. **IndexNow** (Bing, Yandex etc.): `npm run indexnow` submits every sitemap URL. After later edits,
    `npm run indexnow -- /changed-path` and bump that page's `lastmod` in `lib/routes.ts`.
 4. **Google Business Profile:** website = `https://calgarykitchenremodeling.com`, then add its URL to `site.gbpUrl`.
+
+## 5. Answer engines (AEO): what the code can't do
+
+The site is built to be quoted (answer-first blocks, WebPage/FAQ/Service schema, llms.txt, AI crawlers allowed).
+Whether ChatGPT, Perplexity, Copilot or Google AI Overviews actually *recommend* the business depends mostly on
+signals off the site:
+
+1. **Bing Webmaster Tools matters as much as Google.** ChatGPT search and Copilot draw on Bing's index. Verify, submit the sitemap, run IndexNow.
+2. **Google Business Profile**, fully filled in, same name/phone/website as the site, real photos, weekly posts.
+3. **Reviews** on Google (and HomeStars / Houzz). Answer engines repeat what reviews say. Ask every finished client.
+4. **Consistent listings** (exact same name, phone, URL): Better Business Bureau, HomeStars, Houzz, Yelp, Calgary directories.
+5. **Real numbers.** Engines quote specifics. Once the owner confirms price tiers in `lib/site.ts`, the cost page's
+   short answer switches to real ranges automatically. That is the single most quotable thing the site can say.
+6. Test monthly: ask ChatGPT, Perplexity and Google "best kitchen renovation company in Calgary" and
+   "how much does a kitchen renovation cost in Calgary" and note whether the site is cited.

@@ -21,6 +21,8 @@ export type Service = {
   /** First sentence contains the page's phrase. */
   intro: ReactNode;
   schema: { name: string; serviceType: string };
+  /** Answer-first block (AEO): the question people actually ask, answered in 40–70 self-contained words. */
+  answer: { q: string; a: string };
   priceKey?: keyof Omit<typeof site.pricing, "tiers">;
   included: { heading: string; intro?: ReactNode; items: string[] };
   notIncluded: { heading: string; items: string[] };
@@ -54,6 +56,10 @@ export const services: Service[] = [
       </p>
     ),
     schema: { name: "Kitchen cabinet installation in Calgary", serviceType: "Kitchen cabinet installation" },
+    answer: {
+      q: "What does kitchen cabinet installation include?",
+      a: "Kitchen cabinet installation covers measuring and planning the layout, removing the old cabinets, assembling flat-pack or IKEA boxes, and fitting the new cabinets level and secured to studs, followed by fillers, end panels, crown, hardware and door adjustment. Countertops, plumbing, electrical and flooring are separate jobs. Custom, semi-custom and IKEA cabinets can all be installed.",
+    },
     priceKey: "cabinets",
     included: {
       heading: "What a cabinet job covers",
@@ -223,6 +229,10 @@ export const services: Service[] = [
       </p>
     ),
     schema: { name: "Kitchen countertop installation in Calgary", serviceType: "Countertop installation" },
+    answer: {
+      q: "Which kitchen countertop material is best?",
+      a: "For most busy kitchens, quartz is the easiest to live with: it needs no sealing and resists stains. Granite suits people who want natural stone and handles heat well, but needs periodic sealing. Porcelain is very hard and heat-resistant but can chip at the edges. Laminate is the lowest-cost option but isn't heat-proof.",
+    },
     priceKey: "countertops",
     included: {
       heading: "What's part of a countertop replacement",
@@ -390,6 +400,10 @@ export const services: Service[] = [
       </p>
     ),
     schema: { name: "Custom kitchen island installation in Calgary", serviceType: "Kitchen island construction" },
+    answer: {
+      q: "How much space do you need for a kitchen island?",
+      a: "Plan for roughly 1 metre (about 36–42 inches) of clear walkway on each working side of a kitchen island, and more where two people cook or an appliance door opens into the aisle. If the room can't spare that, a narrower island, a peninsula or a movable cart usually works better than squeezing a full island in.",
+    },
     priceKey: "islands",
     included: {
       heading: "What goes into building an island",
@@ -539,6 +553,10 @@ export const services: Service[] = [
       </p>
     ),
     schema: { name: "Kitchen backsplash tile installation in Calgary", serviceType: "Backsplash tile installation" },
+    answer: {
+      q: "What is the easiest kitchen backsplash to keep clean?",
+      a: "Large-format porcelain tile, or a quartz slab matching the countertop, is the easiest backsplash to keep clean because there are few or no grout lines to stain. With smaller tile such as subway or mosaic, a darker or epoxy grout hides marks better. Natural stone looks great but needs sealing and more care behind the stove.",
+    },
     priceKey: "backsplash",
     included: {
       heading: "What a backsplash install includes",
@@ -669,6 +687,10 @@ export const services: Service[] = [
       </p>
     ),
     schema: { name: "Bathroom renovation in Calgary", serviceType: "Bathroom renovation" },
+    answer: {
+      q: "What does a full bathroom renovation include?",
+      a: "A full bathroom renovation usually includes demolition to the studs or subfloor, updated plumbing and electrical by licensed trades with permits, waterproofing behind the shower or tub, new floor and wall tile, and a new vanity, toilet, fixtures, exhaust fan and lighting. Moving walls and repairing water damage found behind old tile are normally quoted separately.",
+    },
     priceKey: "bathroom",
     included: {
       heading: "What a full bathroom remodel covers",
@@ -810,6 +832,10 @@ export const services: Service[] = [
       </p>
     ),
     schema: { name: "Home renovation in Calgary", serviceType: "Interior home renovation" },
+    answer: {
+      q: "Can you open up a kitchen to the living room?",
+      a: "Usually, yes. A non-structural wall can be removed once any wiring, ducts or plumbing inside it are rerouted. A load-bearing wall needs a beam sized by an engineer and a City of Calgary building permit, which adds design time and cost. Opening up the main floor is a common project in Calgary homes built before the 1990s.",
+    },
     priceKey: "homeRenovation",
     included: {
       heading: "What we take on in a home renovation",

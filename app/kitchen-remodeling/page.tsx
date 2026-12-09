@@ -11,7 +11,14 @@ import { photos } from "@/lib/images";
 import { buildMetadata } from "@/lib/seo";
 import { serviceSchema, type Faq } from "@/lib/schema";
 import { site } from "@/lib/site";
+import PageSchema from "@/components/PageSchema";
+import QuickAnswer from "@/components/QuickAnswer";
+import { route } from "@/lib/routes";
 
+const answer = {
+  q: "What does a kitchen renovation in Calgary involve?",
+  a: "A kitchen renovation in Calgary usually means planning the layout, ordering cabinets and counters before demolition, removing the old kitchen, having licensed trades handle any plumbing, gas or electrical changes (with City of Calgary permits where required), then installing cabinets, countertops, backsplash, lighting and flooring, and finishing with a walkthrough to fix anything that isn't right.",
+};
 const path = "/kitchen-remodeling";
 const description =
   "Kitchen renovations in Calgary: layout, cabinets, countertops, islands, backsplash, flooring and lighting, managed as one project. Call (825) 454-7888.";
@@ -64,6 +71,7 @@ export default function KitchenRemodelingHub() {
         photo={photos.shaker}
         crumbs={[{ name: "Kitchen Remodeling", path }]}
       />
+      <QuickAnswer q={answer.q} a={answer.a} updated={route(path).lastmod} />
 
       {/* Spokes */}
       <section aria-labelledby="parts-heading" className="py-20 md:py-24">
@@ -197,6 +205,7 @@ export default function KitchenRemodelingHub() {
           startingPrice: site.pricing.tiers.budget,
         })}
       />
+      <PageSchema path={path} name="Kitchen Renovations & Remodeling in Calgary" description={metadata.description as string} answer={answer} />
     </>
   );
 }

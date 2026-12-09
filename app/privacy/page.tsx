@@ -1,6 +1,7 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo";
 import { mailHref, site, telHref } from "@/lib/site";
+import PageSchema from "@/components/PageSchema";
 
 const path = "/privacy";
 
@@ -48,6 +49,7 @@ export default function PrivacyPage() {
           <p className="text-sm text-stone">Last updated: December 9, 2026.</p>
         </div>
       </div>
+      <PageSchema path={path} name="Privacy Policy" description={metadata.description as string} />
     </section>
   );
 }

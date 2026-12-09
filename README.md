@@ -25,6 +25,7 @@ npm run indexnow    # after a production deploy: submit sitemap URLs to IndexNow
 | Per-page metadata + canonical | `lib/seo.ts` (`buildMetadata`, called by every page) |
 | Schema (GeneralContractor, Service, FAQPage, BreadcrumbList) | `lib/schema.ts`, emitted by the component that renders the content |
 | Quote form + API (Resend email + Vercel Blob log) | `components/QuoteForm.tsx`, `app/api/quote/route.ts` |
+| AEO: answer-first blocks, WebPage schema, llms.txt, AI crawler rules | `components/QuickAnswer.tsx`, `components/PageSchema.tsx`, `app/llms.txt/route.ts`, `app/robots.ts` |
 | Photos and alt text | `lib/images.ts`, credits in `public/images/CREDITS.md` |
 
 ## Adding a page
@@ -40,4 +41,5 @@ npm run indexnow    # after a production deploy: submit sitemap URLs to IndexNow
 - No invented prices, credentials, reviews or ratings. No `AggregateRating`/`Review` schema.
 - Stock photos are labelled as examples and never captioned as projects.
 - No community doorway pages; one service-areas page.
+- Every service and guide page opens with a 40–70 word self-contained answer (`answer` in the content file). No unconfirmed facts in it.
 - No sliders, chat widgets or tracking on first load (GA4 is optional and lazy-loaded).

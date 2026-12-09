@@ -8,6 +8,9 @@ import { photos } from "@/lib/images";
 import type { Faq } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import PageSchema from "@/components/PageSchema";
+import QuickAnswer from "@/components/QuickAnswer";
+import { route } from "@/lib/routes";
 
 const path = "/kitchen-renovation-cost-calgary";
 const { tiers } = site.pricing;
@@ -43,6 +46,14 @@ const tierCards = [
 ];
 
 const example = site.projects.find((p) => p.cost);
+
+// Answer-first block. Numbers appear only once the owner confirms all three tiers in lib/site.ts.
+const answer = {
+  q: "How much does a kitchen renovation cost in Calgary?",
+  a: hasPrices
+    ? `A kitchen renovation in Calgary typically costs ${tiers.budget} for a budget refresh, ${tiers.midRange} for a mid-range remodel with new cabinets and counters in the same layout, and ${tiers.highEnd} for a high-end renovation that changes the layout. Cabinets are usually the biggest single cost; moving plumbing or removing walls adds the most.`
+    : "The cost of a kitchen renovation in Calgary depends mainly on scope. A refresh that keeps the layout and cabinet boxes costs least, all-new cabinets and counters in the same layout sit in the middle, and changing the layout, moving plumbing or removing walls costs most. Cabinets are usually the largest single expense. A written estimate after a site visit gives the real number.",
+};
 
 const faqs: Faq[] = [
   {
@@ -87,6 +98,7 @@ export default function CostPage() {
           { name: "Kitchen Renovation Cost", path },
         ]}
       />
+      <QuickAnswer q={answer.q} a={answer.a} updated={route(path).lastmod} />
 
       <section aria-labelledby="tiers-heading" className="bg-white py-20 md:py-24">
         <div className="container-site">
@@ -222,6 +234,7 @@ export default function CostPage() {
         title="Get a real number for your kitchen"
         text="A guide can only go so far. We'll visit, measure and give you a written, itemised estimate based on your kitchen and your choices."
       />
+      <PageSchema path={path} name="How Much Does a Kitchen Renovation Cost in Calgary?" description={metadata.description as string} answer={answer} />
     </>
   );
 }

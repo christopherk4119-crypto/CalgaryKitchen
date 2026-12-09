@@ -5,6 +5,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { promises } from "@/lib/promises";
 import { buildMetadata } from "@/lib/seo";
 import { site, trustClaims } from "@/lib/site";
+import PageSchema from "@/components/PageSchema";
 
 const path = "/about";
 
@@ -83,6 +84,7 @@ export default function AboutPage() {
       </section>
 
       <QuoteSection title="Let's talk about your project" text="Call us or send the form with a few details and photos. We'll get back to you to talk it through and arrange a visit." />
+      <PageSchema path={path} name="About Calgary Kitchen Remodeling" description={metadata.description as string} />
     </>
   );
 }

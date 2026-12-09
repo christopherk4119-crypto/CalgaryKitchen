@@ -5,6 +5,7 @@ import QuoteSection from "@/components/QuoteSection";
 import { photos, type Photo } from "@/lib/images";
 import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import PageSchema from "@/components/PageSchema";
 
 const path = "/projects";
 
@@ -106,6 +107,7 @@ export default function ProjectsPage() {
       </section>
 
       <QuoteSection title="Have a kitchen in mind?" text="Send us photos of your kitchen and a few ideas you like. We'll come and see the space and give you a written estimate." />
+      <PageSchema path={path} name="Kitchen Renovation Projects & Ideas" description={metadata.description as string} />
     </>
   );
 }
