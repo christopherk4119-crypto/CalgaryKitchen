@@ -7,7 +7,7 @@
  */
 export const site = {
   name: "Calgary Kitchen Remodeling",
-  domain: "https://calgarykitchenremodeling.com", // canonical host: non-www. www 301s here.
+  domain: "https://calgarykitchenremodeling.ca", // THE canonical host (non-www). Everything reads this: canonicals, sitemap, robots, schema, OG, llms.txt, www redirect, IndexNow.
   phone: "(825) 454-7888",
   phoneRaw: "+18254547888",
   email: "handymancalgarynw@gmail.com", // quote-form submissions are sent here

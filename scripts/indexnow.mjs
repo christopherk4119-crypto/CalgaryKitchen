@@ -6,9 +6,13 @@
  *   npm run indexnow -- /projects    → submits only the given paths
  * The key file public/<key>.txt must be reachable at https://<domain>/<key>.txt.
  */
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
-const HOST = "calgarykitchenremodeling.com"; // keep in sync with site.domain in lib/site.ts
+// Read the canonical host from lib/site.ts (the single source of truth), so this can never drift.
+const siteSrc = readFileSync(new URL("../lib/site.ts", import.meta.url), "utf8");
+const domainMatch = siteSrc.match(/domain:\s*"(https:\/\/[^"]+)"/);
+if (!domainMatch) throw new Error("Could not read site.domain from lib/site.ts");
+const HOST = new URL(domainMatch[1]).host;
 const ORIGIN = `https://${HOST}`;
 const keyFile = readdirSync(new URL("../public/", import.meta.url)).find((f) => /^[a-f0-9]{32}\.txt$/.test(f));
 if (!keyFile) throw new Error("No IndexNow key file (public/<32 hex chars>.txt) found");
