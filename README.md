@@ -24,7 +24,7 @@ npm run indexnow    # after a production deploy: submit sitemap URLs to IndexNow
 | Kitchen hub, cost guide, custom vs IKEA | `app/kitchen-remodeling`, `app/kitchen-renovation-cost-calgary`, `app/custom-vs-ikea-cabinets-calgary` |
 | Per-page metadata + canonical | `lib/seo.ts` (`buildMetadata`, called by every page) |
 | Schema (GeneralContractor, Service, FAQPage, BreadcrumbList) | `lib/schema.ts`, emitted by the component that renders the content |
-| Quote form + API (Resend email + Vercel Blob log) | `components/QuoteForm.tsx`, `app/api/quote/route.ts` |
+| Quote form (posts to Formspree: email + submission archive) | `components/QuoteForm.tsx`, `site.formEndpoint` in `lib/site.ts` |
 | AEO: answer-first blocks, WebPage schema, llms.txt, AI crawler rules | `components/QuickAnswer.tsx`, `components/PageSchema.tsx`, `app/llms.txt/route.ts`, `app/robots.ts` |
 | Photos and alt text | `lib/images.ts`, credits in `public/images/CREDITS.md` |
 

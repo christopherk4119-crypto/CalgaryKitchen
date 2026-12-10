@@ -16,15 +16,19 @@ If the domain ever changes, change it there only: the www redirect (`next.config
    (`next.config.ts` also 301s www → apex as a backstop.)
 4. At the registrar, point DNS to Vercel as shown on the Domains page (A record for the apex, CNAME for www).
 
-## 2. Quote form (do this before launch — otherwise the form refuses submissions in production)
+## 2. Quote form (Formspree): test before launch
 
-1. **Storage → Create → Blob**, choose **private**, connect it to the project. This adds `BLOB_READ_WRITE_TOKEN`.
-   Every lead is saved as `leads/<date>/<id>/lead.json` plus photos; browse them in the Blob store.
-2. Create a [Resend](https://resend.com) account, verify `calgarykitchenremodeling.ca` (DNS records),
-   create an API key. Set `RESEND_API_KEY` and `RESEND_FROM="Calgary Kitchen Remodeling <quotes@calgarykitchenremodeling.ca>"`.
-3. Redeploy, submit a test lead with a photo, and confirm both the email (with attachment) and the Blob entry.
+The form posts directly from the browser to `site.formEndpoint` (`https://formspree.io/f/xqpbeowr`).
+Formspree emails each submission and keeps every one in its dashboard (Forms → Submissions), so leads are retrievable.
 
-If neither is configured, production returns a 503 telling the visitor to call — leads are never silently lost.
+1. In the Formspree dashboard, check the form's **notification email** is the owner's inbox
+   (the address that signed up, unless changed). Confirm it once from the verification email.
+2. **Settings → Restrict to domain:** add `calgarykitchenremodeling.ca` so nobody can post to the form from elsewhere.
+3. **Plan limits (check yours):** the free plan caps monthly submissions and **does not accept file uploads**.
+   The site handles that: if Formspree rejects the photos, it resends the details without them and asks the
+   customer to email the photos. To receive photos in the form, upgrade to a plan with file uploads.
+4. On the live site, send one test with 2 photos. Check the email arrives, the submission shows in the
+   dashboard, and whether the photos came through.
 
 ## 3. Live checks — before telling Google anything
 
@@ -40,6 +44,7 @@ Do all of these against the **live** domain, not a preview URL:
 - [ ] An old URL like `/cabinets` 301s to `/kitchen-cabinets-calgary`.
 - [ ] View source on a service page: `<link rel="canonical">` is its own path on the bare domain, `<meta name="robots" content="index, follow…">`.
 - [ ] `https://calgarykitchenremodeling.ca/llms.txt` loads, and robots.txt lists the AI crawlers with `Allow: /`.
+- [ ] The test form submission arrived (step 2).
 - [ ] Call the number from a phone using the header button and the sticky bottom bar.
 
 ## 4. Then submit

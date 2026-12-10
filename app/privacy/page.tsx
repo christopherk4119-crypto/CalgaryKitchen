@@ -33,8 +33,8 @@ export default function PrivacyPage() {
           </p>
           <h2>Where it&apos;s stored</h2>
           <p>
-            Form submissions are emailed to us and kept in a secure storage service used by our website host, so a request
-            isn&apos;t lost if an email goes astray. These providers may store data outside Canada.
+            Form submissions are sent through Formspree, a form-handling service that emails them to us and keeps a copy so a
+            request isn&apos;t lost if an email goes astray. Formspree stores data in the United States.
           </p>
           <h2>Analytics</h2>
           <p>

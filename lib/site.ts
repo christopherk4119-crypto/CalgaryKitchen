@@ -8,6 +8,11 @@
 export const site = {
   name: "Calgary Kitchen Remodeling",
   domain: "https://calgarykitchenremodeling.ca", // THE canonical host (non-www). Everything reads this: canonicals, sitemap, robots, schema, OG, llms.txt, www redirect, IndexNow.
+  /**
+   * Quote form endpoint (Formspree). The browser posts here directly; Formspree emails the submission
+   * to the address set in the Formspree dashboard and keeps every submission in its archive.
+   */
+  formEndpoint: "https://formspree.io/f/xqpbeowr",
   phone: "(825) 454-7888",
   phoneRaw: "+18254547888",
   email: "handymancalgarynw@gmail.com", // quote-form submissions are sent here

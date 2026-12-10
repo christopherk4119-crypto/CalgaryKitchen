@@ -61,6 +61,6 @@ These are written as reasonable descriptions, not credentials, but the owner sho
 - **Email:** `handymancalgarynw@gmail.com` is on every page. A gmail address on a "luxury" brand costs
   trust. Recommend `info@calgarykitchenremodeling.ca` (forwarding to gmail is fine).
 - **Domain:** the site uses `calgarykitchenremodeling.ca` (confirmed). Before launch, check the owner can log in to
-  the registrar for it; DNS has to point at Vercel and Resend needs DNS records on it.
+  the registrar for it; DNS has to point at Vercel.
 
 - **Privacy policy:** plain-language and matches what the site does. If you add a CRM or ads tracking, update it.

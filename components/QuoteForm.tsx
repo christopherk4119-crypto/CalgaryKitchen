@@ -36,6 +36,7 @@ export default function QuoteForm({ idPrefix = "quote" }: { idPrefix?: string })
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [photos, setPhotos] = useState<File[]>([]);
   const [preparing, setPreparing] = useState(false);
+  const [photosDropped, setPhotosDropped] = useState(false);
 
   async function addPhotos(list: FileList | null) {
     if (!list?.length) return;
@@ -52,7 +53,7 @@ export default function QuoteForm({ idPrefix = "quote" }: { idPrefix?: string })
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    if (String(data.get("company_website") || "")) return; // honeypot
+    if (String(data.get("_gotcha") || "")) return; // honeypot (Formspree's own field name, also filtered on their side)
     const fields = Object.fromEntries(
       ["name", "phone", "email", "community", "projectType", "budget", "timeline", "description"].map((k) => [k, String(data.get(k) || "")]),
     ) as QuoteFields;
@@ -67,23 +68,41 @@ export default function QuoteForm({ idPrefix = "quote" }: { idPrefix?: string })
     }
 
     data.delete("photos");
-    photos.forEach((p) => data.append("photos", p, p.name));
-    data.set("page", window.location.pathname);
+    data.set("page", window.location.href);
+    data.set("_subject", `Quote request: ${fields.projectType} – ${fields.name}${fields.community ? ` (${fields.community})` : ""}`);
     setStatus("sending");
-    try {
-      const res = await fetch("/api/quote", { method: "POST", body: data });
+
+    const send = async (withPhotos: boolean) => {
+      const body = new FormData();
+      data.forEach((v, k) => body.append(k, v));
+      if (withPhotos) photos.forEach((p) => body.append("photos", p, p.name));
+      else if (photos.length) body.set("photos_note", `${photos.length} photo(s) were selected but could not be attached. Ask the customer to text or email them.`);
+      const res = await fetch(site.formEndpoint, { method: "POST", body, headers: { Accept: "application/json" } });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok || !json.ok) {
-        if (json.errors) setErrors(json.errors);
-        throw new Error(json.error || "");
+      return { ok: res.ok && json.ok !== false, json };
+    };
+
+    try {
+      let result = await send(photos.length > 0);
+      let photosDropped = false;
+      // If the Formspree plan doesn't accept file uploads (or the files are rejected), don't lose the lead:
+      // send the details without photos and tell the customer how to send them.
+      if (!result.ok && photos.length) {
+        result = await send(false);
+        photosDropped = result.ok;
+      }
+      if (!result.ok) {
+        const msg = (result.json.errors as { message?: string }[] | undefined)?.map((x) => x.message).filter(Boolean).join(" ");
+        throw new Error(msg ? `${msg} Please call ${site.phone} or email ${site.email}.` : "");
       }
       trackEvent("generate_lead", { form: "quote", project_type: fields.projectType, page: window.location.pathname });
+      setPhotosDropped(photosDropped);
       setStatus("done");
     } catch (err) {
       setStatus("idle");
       setErrors((e2) => ({
         ...e2,
-        form: (err as Error).message || `Sorry, something went wrong. Please call ${site.phone} or email ${site.email}.`,
+        form: (err as Error).message || `Sorry, something went wrong sending your request. Please call ${site.phone} or email ${site.email}.`,
       }));
     }
   }
@@ -99,6 +118,15 @@ export default function QuoteForm({ idPrefix = "quote" }: { idPrefix?: string })
           <li>We call you at the number you gave to talk through the project and book a time to see the space.</li>
           <li>After the visit you get a written estimate.</li>
         </ol>
+        {photosDropped ? (
+          <p className="mt-5 rounded-[3px] bg-sand p-4 text-ink">
+            Your details went through, but the photos couldn&apos;t be attached. Please email them to{" "}
+            <a href={`mailto:${site.email}`} className="font-semibold underline underline-offset-4">
+              {site.email}
+            </a>
+            .
+          </p>
+        ) : null}
         <p className="mt-5 text-stone">
           Rather talk now? Call{" "}
           <a href={telHref} className="font-semibold text-gold-deep underline underline-offset-4">
@@ -226,7 +254,7 @@ export default function QuoteForm({ idPrefix = "quote" }: { idPrefix?: string })
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>
           Company website
-          <input name="company_website" tabIndex={-1} autoComplete="off" />
+          <input name="_gotcha" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
 
