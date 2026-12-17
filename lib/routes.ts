@@ -27,7 +27,7 @@ export const routes: RouteInfo[] = [
   { path: "/about", label: "About", group: "company", lastmod: "2026-12-09" },
   { path: "/service-areas", label: "Service Areas", group: "company", lastmod: "2026-12-09" },
   { path: "/contact", label: "Contact", group: "company", lastmod: "2026-12-09" },
-  { path: "/privacy", label: "Privacy Policy", group: "legal", lastmod: "2026-12-09" },
+  { path: "/privacy", label: "Privacy Policy", group: "legal", lastmod: "2026-12-10" },
 ];
 
 export const route = (path: string) => {

@@ -46,7 +46,7 @@ export default function PrivacyPage() {
             To see, correct or delete what we hold about you, email <a href={mailHref}>{site.email}</a> or call{" "}
             <a href={telHref}>{site.phone}</a>.
           </p>
-          <p className="text-sm text-stone">Last updated: December 9, 2026.</p>
+          <p className="text-sm text-stone">Last updated: December 10, 2026.</p>
         </div>
       </div>
       <PageSchema path={path} name="Privacy Policy" description={metadata.description as string} />
